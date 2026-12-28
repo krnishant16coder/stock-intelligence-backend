@@ -1,15 +1,21 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: stockintel-postgres
+  mysql:
+    image: mysql:8.4
+    container_name: stockintel-mysql
     environment:
-      POSTGRES_DB: stockintel
-      POSTGRES_USER: stockintel
-      POSTGRES_PASSWORD: stockintel
+      MYSQL_DATABASE: stockintel
+      MYSQL_USER: stockintel
+      MYSQL_PASSWORD: stockintel
+      MYSQL_ROOT_PASSWORD: stockintelroot
     ports:
-      - "5432:5432"
+      - "3309:3306"   # host 3306 is usually taken by a local MySQL; app connects to localhost:3309
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pstockintelroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   mailhog:
     image: mailhog/mailhog:v1.0.1
@@ -19,4 +25,4 @@ services:
       - "8025:8025"   # Web UI http://localhost:8025
 
 volumes:
-  pgdata:
+  mysqldata:

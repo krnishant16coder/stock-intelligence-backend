@@ -1,7 +1,7 @@
 [
-  { "name": "SPRING_DATASOURCE_URL", "value": "jdbc:postgresql://<neon-host>/<db>?sslmode=require", "slotSetting": false },
-  { "name": "SPRING_DATASOURCE_USERNAME", "value": "<neon-user>", "slotSetting": false },
-  { "name": "SPRING_DATASOURCE_PASSWORD", "value": "<neon-password>", "slotSetting": false },
+  { "name": "SPRING_DATASOURCE_URL", "value": "jdbc:mysql://<mysql-host>:3306/<db>?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true", "slotSetting": false },
+  { "name": "SPRING_DATASOURCE_USERNAME", "value": "<mysql-user>", "slotSetting": false },
+  { "name": "SPRING_DATASOURCE_PASSWORD", "value": "<mysql-password>", "slotSetting": false },
   { "name": "APP_MARKET_DATA_PROVIDER", "value": "alphavantage", "slotSetting": false },
   { "name": "ALPHAVANTAGE_API_KEY", "value": "<alphavantage-key>", "slotSetting": false },
   { "name": "APP_NEWS_PROVIDER", "value": "newsdata", "slotSetting": false },

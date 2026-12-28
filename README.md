@@ -5,7 +5,7 @@ scheduled AI-powered analysis reports, and independent critical-alert monitoring
 
 ## Server (Azure — no local dependency)
 
-1. Portal `stockintel-api-new > Configuration > Application settings`: import `azure-appsettings.example.json` and fill `<...>` values (Neon + Gmail App-Password + API keys).
+1. Portal `stockintel-api-new > Configuration > Application settings`: import `azure-appsettings.example.json` and fill `<...>` values (MySQL + Gmail App-Password + API keys).
 2. Portal `General settings`: `Stack Java 21`, `Always On: On (Basic B1+)`, `Health check: /actuator/health`, `Scale out Manual: 1` (V1 scheduler is single-instance, all 4 crons pinned `Asia/Kolkata`).
 3. `git push main` triggers `.github/workflows/main_stockintel-api-new.yml` (`mvn clean install` → JAR deploy). No `docker compose` / `.env` / `localhost` needed.
 4. Verify server-only: `https://stockintel-api-new-b7bafzh6hhb9edhq.centralindia-01.azurewebsites.net/actuator/health → UP`, `POST .../api/admin/test-mail → accepted:true` + Gmail received, `Log stream` shows `Schedule check: / EOD digest: mailed`.
@@ -13,7 +13,7 @@ scheduled AI-powered analysis reports, and independent critical-alert monitoring
 
 ## Quick start (local dev alternative)
 
-1. Start infrastructure: `docker compose up -d` (PostgreSQL on 5432, MailHog SMTP on 1025 / UI on 8025).
+1. Start infrastructure: `docker compose up -d` (MySQL 8.4 on host port 3309, MailHog SMTP on 1025 / UI on 8025).
 2. Copy `.env.example` to `.env` and fill in API keys (or export the vars).
 3. Run: `mvn spring-boot:run` (Java 21 required). Flyway migrates the schema automatically.
 4. Swagger UI: `http://localhost:8080/swagger-ui.html`

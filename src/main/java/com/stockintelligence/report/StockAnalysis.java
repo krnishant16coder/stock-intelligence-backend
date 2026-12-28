@@ -27,7 +27,8 @@ public class StockAnalysis {
     @JoinColumn(name = "stock_id", nullable = false)
     private Stock stock;
 
-    @Column(length = 32)
+    // `signal` is a reserved keyword in MySQL, so the column identifier must be quoted.
+    @Column(name = "`signal`", length = 32)
     private String signal;
 
     @Column(name = "risk_level", length = 16)
