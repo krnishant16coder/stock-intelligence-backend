@@ -7,10 +7,16 @@ RUN mvn dependency:go-offline -B
 COPY src ./src
 RUN mvn clean package -DskipTests -B
 
-# Run stage: minimal JRE 21
-FROM eclipse-temurin:21-jre-alpine
+# Run stage: official MySQL 8.4 image + Java 21 runtime + the backend jar.
+# Both MySQL and the backend run in this single container (see entrypoint.sh).
+FROM mysql:8.4
+RUN microdnf install -y java-21-openjdk-headless && microdnf clean all
+
 WORKDIR /app
 COPY --from=builder /app/target/stock-intelligence-0.1.0.jar app.jar
+COPY entrypoint.sh /app/entrypoint.sh
+RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+# MySQL listens on 3306 inside the container; the backend listens on $PORT (default 8080).
 EXPOSE 8080
-# Cloud Run injects $PORT; application.yml reads server.port=${PORT:8080}
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["/app/entrypoint.sh"]

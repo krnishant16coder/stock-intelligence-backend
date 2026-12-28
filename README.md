@@ -18,6 +18,23 @@ scheduled AI-powered analysis reports, and independent critical-alert monitoring
 3. Run: `mvn spring-boot:run` (Java 21 required). Flyway migrates the schema automatically.
 4. Swagger UI: `http://localhost:8080/swagger-ui.html`
 
+## Single-container deploy (Railway: backend + MySQL in one service)
+
+`Dockerfile` builds a single image based on the official `mysql:8.4` image with Java 21 and the backend JAR.
+`entrypoint.sh` initializes MySQL on first boot (using `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`,
+`MYSQL_ROOT_PASSWORD`), waits for it to accept connections, then starts the backend against `127.0.0.1:3306`.
+Mount a persistent volume at `/var/lib/mysql` and keep the service at one replica.
+
+```bash
+docker build -t stockintel-combined .
+docker run -d -p 18082:8080 -v stockintel-mysql:/var/lib/mysql \
+  -e MYSQL_DATABASE=stockintel -e MYSQL_USER=stockintel -e MYSQL_PASSWORD=stockintel \
+  -e MYSQL_ROOT_PASSWORD=stockintelroot \
+  -e 'SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3306/stockintel?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true' \
+  -e SPRING_DATASOURCE_USERNAME=stockintel -e SPRING_DATASOURCE_PASSWORD=stockintel \
+  stockintel-combined
+```
+
 ## Typical V1 flow
 
 ```bash
